@@ -7,6 +7,7 @@ public record HomeworkExecutionResultEvent(
         UUID executionId,
         HomeworkExecutionStatus status,
         String resultS3Key,
+        String resultText,
         String errorMessage,
         Instant createdAt
 ) {
@@ -16,6 +17,18 @@ public record HomeworkExecutionResultEvent(
                 HomeworkExecutionStatus.DONE,
                 s3Key,
                 null,
+                null,
+                Instant.now()
+        );
+    }
+
+    public static HomeworkExecutionResultEvent completedText(UUID executionId, String text) {
+        return new HomeworkExecutionResultEvent(
+                executionId,
+                HomeworkExecutionStatus.DONE,
+                null,
+                text,
+                null,
                 Instant.now()
         );
     }
@@ -24,6 +37,7 @@ public record HomeworkExecutionResultEvent(
         return new HomeworkExecutionResultEvent(
                 executionId,
                 HomeworkExecutionStatus.FAILED,
+                null,
                 null,
                 errorMessage,
                 Instant.now()
