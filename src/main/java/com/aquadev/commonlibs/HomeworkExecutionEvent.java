@@ -18,7 +18,6 @@ public record HomeworkExecutionEvent(
         String teacherFio,
         String homeworkUrl,
         LocalDate overdueTime,
-        LocalDate completionTime,
-        String homeworkText
+        LocalDate completionTime
 ) {
 }
