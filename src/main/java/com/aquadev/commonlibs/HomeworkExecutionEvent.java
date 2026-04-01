@@ -18,6 +18,7 @@ public record HomeworkExecutionEvent(
         String teacherFio,
         String homeworkUrl,
         LocalDate overdueTime,
-        LocalDate completionTime
+        LocalDate completionTime,
+        Long telegramUserId
 ) {
 }
